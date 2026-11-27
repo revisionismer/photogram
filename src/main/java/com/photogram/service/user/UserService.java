@@ -1,5 +1,6 @@
 package com.photogram.service.user;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -186,8 +187,8 @@ public class UserService {
 			
 			Files.write(imageFilePath, profileImageFile.getBytes());
 			
-		} catch (Exception e) {
-			throw new MaxUploadSizeExceededException(1000);
+		} catch (IOException e) { // 2026-11-25 : Exception -> IOException으로 변경.
+			throw new MaxUploadSizeExceededException(10000);
 		}
 		
 		// 3-7. 로그인 유저 정보를 가져온다.
@@ -215,6 +216,22 @@ public class UserService {
 		
 		return result;
 		
+	}
+	
+	@Transactional(readOnly = true)
+	public List<UserInfoRespDto> readRecommendUserList(Long principalId) {
+
+	    List<UserInfoRespDto> result = new ArrayList<>();
+
+	    // 본인과 이미 구독 중인 사용자를 제외한 추천 사용자 조회
+	    List<User> list = userRepository.findRecommendUsers(principalId);
+
+	    // User 엔티티를 UserInfoRespDto로 변환
+	    for (User user : list) {
+	        result.add(new UserInfoRespDto(user));
+	    }
+
+	    return result;
 	}
 
 }
