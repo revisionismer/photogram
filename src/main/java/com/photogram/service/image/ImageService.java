@@ -1,5 +1,6 @@
 package com.photogram.service.image;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -61,9 +62,9 @@ public class ImageService {
 		// 1-8. 파일을 실제 저장 경로에 저장하는 로직 -> 통신 or I/O -> 예외가 발생할 수 있다(try-catch로 묶어서 처리)
 		try {
 			Files.write(imageFilePath, imageUploadReqDto.getFile().getBytes());
-		} catch (Exception e) {
+		} catch (IOException e) { // 2026-11-25 : Exception -> IOException으로 변경.
 			// 1-11. Exception을 던져주는 로직으로 변경 : 2024-12-05
-			throw new MaxUploadSizeExceededException(1000);
+			throw new MaxUploadSizeExceededException(10000);
 		}
 				
 		// 1-9. 매개변수로 전달된 정보를 Image entity로 변환(Builder 패턴 이용)

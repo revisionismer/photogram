@@ -94,4 +94,14 @@ public class UserApiController {
 		return new ResponseEntity<>(new ResponseDto<>(1, "구독 유저 리스트 정보 조회 성공", result), HttpStatus.OK);
 	}
 	
+	@GetMapping("/s/recommendUserList") 
+	public ResponseEntity<?> recommendUserList(@AuthenticationPrincipal PrincipalDetails principalDetails) {
+		
+		User loginUser = principalDetails.getUser();
+		
+		List<UserInfoRespDto> result = userService.readRecommendUserList(loginUser.getId());
+		
+		return new ResponseEntity<>(new ResponseDto<>(1, "추천 유저 리스트 정보 조회 성공", result), HttpStatus.OK);
+	}
+	
 }
