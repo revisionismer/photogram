@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
+import com.photogram.domain.comment.Comment;
 import com.photogram.domain.comment.CommentRepository;
 import com.photogram.domain.image.Image;
 import com.photogram.domain.image.ImageRepository;
@@ -106,6 +108,23 @@ public class ImageService {
 		
 	}
 	
+	public ImageRespDto imageStoryOne(User loginUser, Long imageId) {
+		
+		Optional<Image> imageOp = imageRepository.findById(imageId);
+		
+		if(imageOp.isPresent()) {
+			
+			Image findImage = imageOp.get();
+
+			List<Comment> commentList = commentRepository.findAllByImageId(findImage.getId());
+			
+			return new ImageRespDto(findImage, commentList);
+		} else {
+			throw new CustomApiException("이미지가 존재하지 않습니다.");
+		}
+		
+	}
+	
 	public LikesRespDto likeImageStory(Long imageId, Long principalId) {
 		// 2024-08-13 : 좋아요 서비스 구현
 		Optional<Image> imageOp = imageRepository.findById(imageId);
@@ -149,7 +168,6 @@ public class ImageService {
 		}
 		
 	}
-	
 	
 	
 }
