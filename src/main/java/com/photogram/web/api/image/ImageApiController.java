@@ -20,6 +20,7 @@ import com.photogram.config.auth.PrincipalDetails;
 import com.photogram.domain.user.User;
 import com.photogram.service.image.ImageService;
 import com.photogram.web.dto.ResponseDto;
+import com.photogram.web.dto.image.ImageRespDto;
 import com.photogram.web.dto.image.ImageStoryListRespDto;
 import com.photogram.web.dto.image.ImageUploadReqDto;
 import com.photogram.web.dto.image.ImageUploadRespDto;
@@ -43,6 +44,16 @@ public class ImageApiController {
 		ImageUploadRespDto imageUploadRespDto = imageService.uploadStory(new ImageUploadReqDto(storyImageFile, caption), loginUser);
 		
 		return new ResponseEntity<>(new ResponseDto<>(1, imageUploadRespDto.getId() + "번 스토리 업로드 성공", imageUploadRespDto), HttpStatus.OK);
+	}
+	
+	@GetMapping("/s/story/{imageId}")
+	public ResponseEntity<?> imageStoryDetail(@PathVariable("imageId") Long imageId, @AuthenticationPrincipal PrincipalDetails principalDetails) {
+	    
+		User loginUser = principalDetails.getUser();
+		
+		ImageRespDto imageRespDto = imageService.imageStoryOne(loginUser, imageId);
+		
+		return new ResponseEntity<>(new ResponseDto<>(1, imageId + "번 이미지 불러오기 성공", imageRespDto), HttpStatus.OK);
 	}
 	
 	@GetMapping("/s/story/all")
