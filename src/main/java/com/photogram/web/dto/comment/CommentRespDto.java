@@ -13,6 +13,7 @@ public class CommentRespDto {
 	private Long commentId;
 	private String content;
 	private Long imageId;
+	private String profileImageUrl;
 	private Long userId;
 	private String username;
 	
@@ -20,6 +21,7 @@ public class CommentRespDto {
 		this.commentId = commentEntity.getId();
 		this.content = commentEntity.getContent();
 		this.imageId = commentEntity.getImage().getId();
+		this.profileImageUrl = commentEntity.getUser().getProfileImageUrl();
 		this.userId = commentEntity.getUser().getId();
 		this.username = commentEntity.getUser().getUsername();
 	}
