@@ -21,3 +21,4 @@
 19. SubscribeQLRMRespDto 생성자 오버라이딩 추가
 20. 구독자 리스트 네이티브 쿼리로 수정 후 적용, 구글 oAuth2 키 값 수정
 21. 이미지(스토리) 단건 조회 서비스 생성
+22. CommentRespDto에 profileImageUrl 추가
